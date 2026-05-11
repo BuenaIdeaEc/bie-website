@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BIE Eventos — Webinars y talleres de Business Intelligence en Ecuador. Aprende con expertos cómo transformar datos en decisiones estratégicas.">
+  <meta name="keywords" content="evento business intelligence, webinar BI, taller datos, Ecuador, BIE, analytics evento">
+  <meta name="author" content="BIE Business Intelligence Enhancer">
+  <meta property="og:title" content="BIE Eventos — Webinar Business Intelligence Ecuador">
+  <meta property="og:description" content="Únete a nuestro próximo webinar gratuito y aprende a transformar datos en decisiones estratégicas.">
+  <meta property="og:url" content="https://bie-website.netlify.app/evento.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bie-website.netlify.app/evento.html">
+  <title>BIE Eventos — Webinar Business Intelligence | Ecuador</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* ── Evento-specific styles ── */
+    .event-hero {
+      padding: calc(var(--nav-height) + 3rem) 0 3rem;
+      background: var(--color-secondary);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .event-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .event-hero-inner {
+        grid-template-columns: 1fr 360px;
+        gap: 3rem;
+      }
+    }
+    .event-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .event-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border: 1px solid var(--color-border);
+      background: var(--color-white);
+      color: var(--color-text-medium);
+    }
+    .event-badge.badge-yellow { background: rgba(255,215,0,0.1); border-color: rgba(255,215,0,0.4); color: #8B6914; }
+    .event-badge.badge-blue   { background: rgba(74,144,226,0.1); border-color: rgba(74,144,226,0.4); color: #2563EB; }
+    .event-badge.badge-green  { background: rgba(37,211,102,0.1); border-color: rgba(37,211,102,0.4); color: #166534; }
+    .event-badge.badge-free   { background: rgba(231,76,60,0.1);  border-color: rgba(231,76,60,0.4);  color: #991B1B; font-weight: 700; }
+
+    /* Registration card */
+    .reg-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      position: sticky;
+      top: calc(var(--nav-height) + 1rem);
+    }
+    .reg-card-price {
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .reg-card-price .price-free {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-accent-red);
+    }
+    .reg-card-price .price-sub {
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+    }
+    .reg-card .spots-left {
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--color-accent-red);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .reg-card .spots-bar {
+      height: 6px;
+      background: var(--color-border);
+      border-radius: 3px;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+    .reg-card .spots-fill {
+      height: 100%;
+      width: 78%;
+      background: var(--color-accent-red);
+      border-radius: 3px;
+    }
+    .reg-includes {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .reg-includes li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--color-text-medium);
+    }
+    .reg-includes li::before {
+      content: '✓';
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(37,211,102,0.15);
+      color: #166534;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Event layout body */
+    .event-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 3rem 0;
+    }
+    @media (min-width: 1024px) {
+      .event-layout {
+        grid-template-columns: 1fr 360px;
+        gap: 3rem;
+        align-items: start;
+      }
+    }
+    .event-main { min-width: 0; }
+
+    /* Agenda */
+    .agenda-list { list-style: none; padding: 0; margin: 0; }
+    .agenda-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .agenda-item:last-child { border-bottom: none; }
+    .agenda-time {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-accent-blue);
+      padding-top: 0.125rem;
+      white-space: nowrap;
+    }
+    .agenda-content strong {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--color-text-dark);
+      margin-bottom: 0.2rem;
+    }
+    .agenda-content span {
+      font-size: 0.8125rem;
+      color: var(--color-text-light);
+    }
+
+    /* Speaker card */
+    .speaker-card {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 2rem;
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    .speaker-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-white);
+    }
+    .speaker-info h3 { margin-bottom: 0.25rem; }
+    .speaker-role {
+      font-size: 0.875rem;
+      color: var(--color-accent-blue);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .speaker-bio { font-size: 0.9375rem; color: var(--color-text-medium); }
+    .speaker-linkedin {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #0A66C2;
+      text-decoration: none;
+    }
+    .speaker-linkedin:hover { text-decoration: underline; }
+
+    /* What's included grid */
+    .includes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 768px) {
+      .includes-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .include-card {
+      padding: 1.5rem 1.25rem;
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .include-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+      font-size: 1.375rem;
+    }
+    .include-card h4 { font-size: 0.9375rem; margin-bottom: 0.25rem; }
+    .include-card p  { font-size: 0.8125rem; color: var(--color-text-light); }
+
+    /* Testimonials simple grid */
+    .event-testimonials-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 768px) {
+      .event-testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .event-testi-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+    .event-testi-stars { color: var(--color-accent-yellow); font-size: 0.875rem; margin-bottom: 0.75rem; }
+    .event-testi-text  { font-size: 0.9375rem; color: var(--color-text-medium); font-style: italic; margin-bottom: 1rem; }
+    .event-testi-author { display: flex; align-items: center; gap: 0.625rem; }
+    .event-testi-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-white);
+      flex-shrink: 0;
+    }
+    .event-testi-name { font-size: 0.875rem; font-weight: 600; color: var(--color-text-dark); }
+    .event-testi-company { font-size: 0.75rem; color: var(--color-text-light); }
+
+    /* Registration form section */
+    .reg-form-section {
+      background: var(--color-secondary);
+      padding: 4rem 0;
+      border-top: 1px solid var(--color-border);
+    }
+    .reg-form-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .form-row-full { grid-column: 1 / -1; }
+    .mode-options { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .mode-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      color: var(--color-text-medium);
+    }
+    .mode-option input[type="radio"] { accent-color: var(--color-accent-blue); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Webinar: De Datos a Decisiones — Business Intelligence Práctico",
+    "description": "Aprende cómo implementar una estrategia de Business Intelligence efectiva en tu empresa ecuatoriana con herramientas accesibles y metodología probada.",
+    "startDate": "2026-06-18T18:00:00-05:00",
+    "endDate": "2026-06-18T20:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "location": {
+      "@type": "VirtualLocation",
+      "url": "https://bie-website.netlify.app/evento.html"
+    },
+    "image": "https://bie-website.netlify.app/assets/icons/logo.svg",
+    "url": "https://bie-website.netlify.app/evento.html",
+    "isAccessibleForFree": true,
+    "organizer": {
+      "@type": "Organization",
+      "name": "BIE Business Intelligence Enhancer",
+      "url": "https://bie-website.netlify.app"
+    },
+    "performer": {
+      "@type": "Person",
+      "name": "Andrés Torres",
+      "jobTitle": "Fundador & Director de BIE"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/LimitedAvailability",
+      "validFrom": "2026-05-01T00:00:00-05:00"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="BIE Home">
+        <img src="assets/icons/logo.svg" alt="BIE Business Intelligence Enhancer" width="120" height="40" loading="eager">
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+        <li><a href="como-funciona.html" data-es="Cómo Funciona" data-en="How It Works">Cómo Funciona</a></li>
+        <li><a href="nosotros.html" data-es="Nosotros" data-en="About Us">Nosotros</a></li>
+        <li><a href="blog.html" data-es="Blog" data-en="Blog">Blog</a></li>
+        <li><a href="evento.html" class="active" data-es="Eventos" data-en="Events">Eventos</a></li>
+        <li><a href="contacto.html" class="btn btn-primary btn-sm" data-es="Contactar" data-en="Contact Us">Contactar</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="lang-toggle" id="lang-btn" aria-label="Toggle language">
+          <span id="lang-indicator">ES</span>
+        </button>
+        <button class="nav-hamburger" id="nav-toggle" aria-expanded="false" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- EVENT HERO -->
+  <section class="event-hero" aria-labelledby="event-heading">
+    <div class="container">
+      <div class="event-hero-inner">
+
+        <!-- Left: event info -->
+        <div>
+          <div class="event-meta-badges" data-animate="fade-up">
+            <span class="event-badge badge-free"
+              data-es="100% Gratuito" data-en="100% Free">100% Gratuito</span>
+            <span class="event-badge badge-yellow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              <span data-es="Webinar en vivo" data-en="Live Webinar">Webinar en vivo</span>
+            </span>
+            <span class="event-badge badge-blue">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+              <span data-es="18 de junio, 2026" data-en="June 18, 2026">18 de junio, 2026</span>
+            </span>
+            <span class="event-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L11 13V7h1.5v5.25l4.5 2.67L16.23 18z"/></svg>
+              <span data-es="2 horas (18:00–20:00 ECT)" data-en="2 hours (6:00–8:00 PM ECT)">2 horas (18:00–20:00 ECT)</span>
+            </span>
+            <span class="event-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span data-es="Online — Zoom" data-en="Online — Zoom">Online — Zoom</span>
+            </span>
+          </div>
+
+          <h1 id="event-heading" data-animate="fade-up" data-delay="100">
+            <span data-es="De Datos a Decisiones:" data-en="From Data to Decisions:">De Datos a Decisiones:</span><br>
+            <span class="text-accent"
+              data-es="Business Intelligence Práctico"
+              data-en="Practical Business Intelligence">Business Intelligence Práctico</span>
+          </h1>
+
+          <p class="hero-sub" data-animate="fade-up" data-delay="200"
+            data-es="Descubre cómo implementar una estrategia de BI efectiva en tu empresa. En 2 horas, aprenderás las herramientas, metodología y casos reales que usan las empresas más exitosas del Ecuador."
+            data-en="Discover how to implement an effective BI strategy in your company. In 2 hours, you'll learn the tools, methodology and real cases used by Ecuador's most successful businesses.">
+            Descubre cómo implementar una estrategia de BI efectiva en tu empresa. En 2 horas, aprenderás las herramientas, metodología y casos reales que usan las empresas más exitosas del Ecuador.
+          </p>
+
+          <ul class="checklist" data-animate="fade-up" data-delay="300" style="margin-top:1.5rem; list-style:none; padding:0; display:flex; flex-direction:column; gap:0.625rem;">
+            <li style="display:flex;align-items:center;gap:0.5rem;font-size:0.9375rem;color:var(--color-text-medium);">
+              <span style="color:var(--color-accent-yellow);font-weight:700;font-size:1rem;">✓</span>
+              <span data-es="Diagnóstico de madurez de datos en tu empresa" data-en="Data maturity diagnosis for your company">Diagnóstico de madurez de datos en tu empresa</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:0.5rem;font-size:0.9375rem;color:var(--color-text-medium);">
+              <span style="color:var(--color-accent-yellow);font-weight:700;font-size:1rem;">✓</span>
+              <span data-es="Stack tecnológico ideal según tu presupuesto" data-en="Ideal technology stack for your budget">Stack tecnológico ideal según tu presupuesto</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:0.5rem;font-size:0.9375rem;color:var(--color-text-medium);">
+              <span style="color:var(--color-accent-yellow);font-weight:700;font-size:1rem;">✓</span>
+              <span data-es="Casos reales de empresas ecuatorianas" data-en="Real cases from Ecuadorian companies">Casos reales de empresas ecuatorianas</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:0.5rem;font-size:0.9375rem;color:var(--color-text-medium);">
+              <span style="color:var(--color-accent-yellow);font-weight:700;font-size:1rem;">✓</span>
+              <span data-es="Métricas clave por industria (retail, manufactura, servicios)" data-en="Key metrics by industry (retail, manufacturing, services)">Métricas clave por industria (retail, manufactura, servicios)</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:0.5rem;font-size:0.9375rem;color:var(--color-text-medium);">
+              <span style="color:var(--color-accent-yellow);font-weight:700;font-size:1rem;">✓</span>
+              <span data-es="Sesión de Q&amp;A en vivo con el equipo BIE" data-en="Live Q&amp;A session with the BIE team">Sesión de Q&amp;A en vivo con el equipo BIE</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:0.5rem;font-size:0.9375rem;color:var(--color-text-medium);">
+              <span style="color:var(--color-accent-yellow);font-weight:700;font-size:1rem;">✓</span>
+              <span data-es="Plantilla de hoja de ruta BI para descargar" data-en="BI roadmap template to download">Plantilla de hoja de ruta BI para descargar</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: registration summary card -->
+        <div data-animate="fade-left" data-delay="150">
+          <div class="reg-card">
+            <div class="reg-card-price">
+              <div class="price-free" data-es="GRATIS" data-en="FREE">GRATIS</div>
+              <div class="price-sub" data-es="Inscripción sin costo" data-en="No cost registration">Inscripción sin costo</div>
+            </div>
+            <p class="spots-left" data-es="⚡ Solo quedan 23 cupos disponibles" data-en="⚡ Only 23 spots remaining">⚡ Solo quedan 23 cupos disponibles</p>
+            <div class="spots-bar"><div class="spots-fill"></div></div>
+            <ul class="reg-includes">
+              <li data-es="Sesión en vivo de 2 horas" data-en="2-hour live session">Sesión en vivo de 2 horas</li>
+              <li data-es="Grabación disponible 48h" data-en="Recording available 48h">Grabación disponible 48h</li>
+              <li data-es="Certificado de participación" data-en="Participation certificate">Certificado de participación</li>
+              <li data-es="Recursos y plantillas descargables" data-en="Downloadable resources and templates">Recursos y plantillas descargables</li>
+              <li data-es="Q&amp;A con expertos BIE" data-en="Q&amp;A with BIE experts">Q&amp;A con expertos BIE</li>
+            </ul>
+            <a href="#registro" class="btn btn-primary" style="width:100%;text-align:center;display:block;"
+              data-es="Reservar mi cupo gratis" data-en="Reserve my free spot">Reservar mi cupo gratis</a>
+            <p style="text-align:center;font-size:0.8rem;color:var(--color-text-light);margin-top:0.75rem;"
+              data-es="Confirmación inmediata por correo" data-en="Immediate email confirmation">Confirmación inmediata por correo</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT MAIN CONTENT + SIDEBAR -->
+  <div class="container">
+    <div class="event-layout">
+
+      <main class="event-main">
+
+        <!-- AGENDA -->
+        <section aria-labelledby="agenda-heading" style="margin-bottom:3rem;">
+          <h2 id="agenda-heading" data-animate="fade-up"
+            data-es="Agenda del evento" data-en="Event Agenda">Agenda del evento</h2>
+          <p data-animate="fade-up" data-delay="100" style="color:var(--color-text-medium);margin-bottom:1.5rem;"
+            data-es="Todo el horario está en hora Ecuador (ECT, UTC-5)" data-en="All times are Ecuador Time (ECT, UTC-5)">
+            Todo el horario está en hora Ecuador (ECT, UTC-5)
+          </p>
+          <ul class="agenda-list" data-animate="fade-up" data-delay="150">
+            <li class="agenda-item">
+              <span class="agenda-time">18:00</span>
+              <div class="agenda-content">
+                <strong data-es="Bienvenida y contexto" data-en="Welcome and context">Bienvenida y contexto</strong>
+                <span data-es="Presentación del equipo BIE y panorama del BI en Ecuador 2026" data-en="BIE team introduction and BI landscape in Ecuador 2026">Presentación del equipo BIE y panorama del BI en Ecuador 2026</span>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <span class="agenda-time">18:15</span>
+              <div class="agenda-content">
+                <strong data-es="¿Qué es realmente el Business Intelligence?" data-en="What is Business Intelligence really?">¿Qué es realmente el Business Intelligence?</strong>
+                <span data-es="Mitos, realidades y por qué el 70% de proyectos BI fracasan" data-en="Myths, realities and why 70% of BI projects fail">Mitos, realidades y por qué el 70% de proyectos BI fracasan</span>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <span class="agenda-time">18:40</span>
+              <div class="agenda-content">
+                <strong data-es="Diagnóstico en vivo" data-en="Live Diagnosis">Diagnóstico en vivo</strong>
+                <span data-es="Evaluación interactiva: ¿en qué etapa de madurez de datos está tu empresa?" data-en="Interactive assessment: what data maturity stage is your company at?">Evaluación interactiva: ¿en qué etapa de madurez de datos está tu empresa?</span>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <span class="agenda-time">19:00</span>
+              <div class="agenda-content">
+                <strong data-es="Casos reales Ecuador" data-en="Real Ecuador Cases">Casos reales Ecuador</strong>
+                <span data-es="3 empresas (retail, logística, servicios financieros) — resultados en 90 días" data-en="3 companies (retail, logistics, financial services) — results in 90 days">3 empresas (retail, logística, servicios financieros) — resultados en 90 días</span>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <span class="agenda-time">19:30</span>
+              <div class="agenda-content">
+                <strong data-es="Stack tecnológico y hoja de ruta" data-en="Tech Stack and Roadmap">Stack tecnológico y hoja de ruta</strong>
+                <span data-es="Herramientas por presupuesto: gratuitas, mid-market y enterprise" data-en="Tools by budget: free, mid-market and enterprise">Herramientas por presupuesto: gratuitas, mid-market y enterprise</span>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <span class="agenda-time">19:50</span>
+              <div class="agenda-content">
+                <strong data-es="Q&amp;A en vivo" data-en="Live Q&amp;A">Q&amp;A en vivo</strong>
+                <span data-es="Respuestas en tiempo real a tus preguntas específicas" data-en="Real-time answers to your specific questions">Respuestas en tiempo real a tus preguntas específicas</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- SPEAKER -->
+        <section aria-labelledby="speaker-heading" style="margin-bottom:3rem;">
+          <h2 id="speaker-heading" data-animate="fade-up"
+            data-es="Ponente principal" data-en="Main Speaker">Ponente principal</h2>
+          <div class="speaker-card" data-animate="fade-up" data-delay="100">
+            <div class="speaker-avatar" style="background: linear-gradient(135deg, #4A90E2, #2563EB);" aria-hidden="true">A</div>
+            <div class="speaker-info">
+              <h3>Andrés Torres</h3>
+              <p class="speaker-role" data-es="Fundador &amp; Director de BIE | 10+ años en Data &amp; Analytics" data-en="Founder &amp; Director of BIE | 10+ years in Data &amp; Analytics">Fundador &amp; Director de BIE | 10+ años en Data &amp; Analytics</p>
+              <p class="speaker-bio"
+                data-es="Andrés ha liderado más de 50 proyectos de inteligencia empresarial para empresas en Ecuador, Colombia y Perú. Ex-consultor en Deloitte con especialización en arquitectura de datos y visualización. MBA por USFQ con énfasis en transformación digital."
+                data-en="Andrés has led more than 50 business intelligence projects for companies in Ecuador, Colombia and Peru. Former Deloitte consultant specializing in data architecture and visualization. MBA from USFQ with emphasis on digital transformation.">
+                Andrés ha liderado más de 50 proyectos de inteligencia empresarial para empresas en Ecuador, Colombia y Perú. Ex-consultor en Deloitte con especialización en arquitectura de datos y visualización. MBA por USFQ con énfasis en transformación digital.
+              </p>
+              <a href="#" class="speaker-linkedin" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                <span data-es="Ver perfil en LinkedIn" data-en="View LinkedIn profile">Ver perfil en LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHAT'S INCLUDED -->
+        <section aria-labelledby="includes-heading" style="margin-bottom:3rem;">
+          <h2 id="includes-heading" data-animate="fade-up"
+            data-es="¿Qué incluye tu registro?" data-en="What does your registration include?">¿Qué incluye tu registro?</h2>
+          <div class="includes-grid" style="margin-top:1.5rem;">
+            <div class="include-card" data-animate="fade-up" data-delay="0">
+              <div class="include-icon" style="background:rgba(255,215,0,0.12);">🎥</div>
+              <h4 data-es="Sesión en vivo" data-en="Live session">Sesión en vivo</h4>
+              <p data-es="2 horas de contenido práctico e interactivo con el experto" data-en="2 hours of practical, interactive content with the expert">2 horas de contenido práctico e interactivo con el experto</p>
+            </div>
+            <div class="include-card" data-animate="fade-up" data-delay="80">
+              <div class="include-icon" style="background:rgba(74,144,226,0.12);">💬</div>
+              <h4 data-es="Q&amp;A en tiempo real" data-en="Real-time Q&amp;A">Q&amp;A en tiempo real</h4>
+              <p data-es="Resuelve tus dudas específicas durante el evento" data-en="Resolve your specific questions during the event">Resuelve tus dudas específicas durante el evento</p>
+            </div>
+            <div class="include-card" data-animate="fade-up" data-delay="160">
+              <div class="include-icon" style="background:rgba(37,211,102,0.12);">📹</div>
+              <h4 data-es="Grabación completa" data-en="Full recording">Grabación completa</h4>
+              <p data-es="Acceso a la grabación por 48 horas post-evento" data-en="Access to the recording for 48 hours after the event">Acceso a la grabación por 48 horas post-evento</p>
+            </div>
+            <div class="include-card" data-animate="fade-up" data-delay="240">
+              <div class="include-icon" style="background:rgba(231,76,60,0.12);">📄</div>
+              <h4 data-es="Certificado digital" data-en="Digital certificate">Certificado digital</h4>
+              <p data-es="Certificado de participación emitido por BIE" data-en="Participation certificate issued by BIE">Certificado de participación emitido por BIE</p>
+            </div>
+            <div class="include-card" data-animate="fade-up" data-delay="320">
+              <div class="include-icon" style="background:rgba(255,215,0,0.12);">📊</div>
+              <h4 data-es="Plantilla BI Roadmap" data-en="BI Roadmap Template">Plantilla BI Roadmap</h4>
+              <p data-es="Hoja de ruta lista para adaptar a tu empresa" data-en="Ready-to-adapt roadmap for your company">Hoja de ruta lista para adaptar a tu empresa</p>
+            </div>
+            <div class="include-card" data-animate="fade-up" data-delay="400">
+              <div class="include-icon" style="background:rgba(74,144,226,0.12);">👥</div>
+              <h4 data-es="Red de contactos" data-en="Networking">Red de contactos</h4>
+              <p data-es="Conecta con otros líderes de datos de Ecuador" data-en="Connect with other data leaders from Ecuador">Conecta con otros líderes de datos de Ecuador</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TESTIMONIALS FROM PAST EVENTS -->
+        <section aria-labelledby="event-testi-heading" style="margin-bottom:3rem;">
+          <h2 id="event-testi-heading" data-animate="fade-up"
+            data-es="Lo que dicen ediciones anteriores" data-en="What past attendees say">Lo que dicen ediciones anteriores</h2>
+          <div class="event-testimonials-grid" style="margin-top:1.5rem;">
+            <div class="event-testi-card" data-animate="fade-up" data-delay="0">
+              <div class="event-testi-stars">★★★★★</div>
+              <p class="event-testi-text"
+                data-es="&ldquo;El mejor webinar de BI que he visto. Concreto, con casos reales y aplicable desde el día siguiente. Implementamos lo aprendido en dos semanas.&rdquo;"
+                data-en="&ldquo;The best BI webinar I've seen. Concrete, with real cases and applicable from the next day. We implemented what we learned in two weeks.&rdquo;">
+                &ldquo;El mejor webinar de BI que he visto. Concreto, con casos reales y aplicable desde el día siguiente. Implementamos lo aprendido en dos semanas.&rdquo;
+              </p>
+              <div class="event-testi-author">
+                <div class="event-testi-avatar" style="background:linear-gradient(135deg,#E74C3C,#C0392B);">C</div>
+                <div>
+                  <div class="event-testi-name">Carlos Mendoza</div>
+                  <div class="event-testi-company" data-es="Gerente de Operaciones, Retail Quito" data-en="Operations Manager, Quito Retail">Gerente de Operaciones, Retail Quito</div>
+                </div>
+              </div>
+            </div>
+            <div class="event-testi-card" data-animate="fade-up" data-delay="100">
+              <div class="event-testi-stars">★★★★★</div>
+              <p class="event-testi-text"
+                data-es="&ldquo;Andrés tiene la habilidad de hacer el BI accesible para cualquier empresa, sin importar el tamaño. Me fui con pasos claros y confianza para empezar.&rdquo;"
+                data-en="&ldquo;Andrés has the ability to make BI accessible to any company, regardless of size. I left with clear steps and confidence to get started.&rdquo;">
+                &ldquo;Andrés tiene la habilidad de hacer el BI accesible para cualquier empresa, sin importar el tamaño. Me fui con pasos claros y confianza para empezar.&rdquo;
+              </p>
+              <div class="event-testi-author">
+                <div class="event-testi-avatar" style="background:linear-gradient(135deg,#4A90E2,#2563EB);">V</div>
+                <div>
+                  <div class="event-testi-name">Valeria Espinoza</div>
+                  <div class="event-testi-company" data-es="Directora Financiera, Empresa Mediana" data-en="Financial Director, Mid-size Company">Directora Financiera, Empresa Mediana</div>
+                </div>
+              </div>
+            </div>
+            <div class="event-testi-card" data-animate="fade-up" data-delay="200">
+              <div class="event-testi-stars">★★★★★</div>
+              <p class="event-testi-text"
+                data-es="&ldquo;Asistí escéptico y salí convencido. El caso del sector logístico fue exactamente nuestra situación. Contraté a BIE al mes siguiente.&rdquo;"
+                data-en="&ldquo;I attended skeptical and left convinced. The logistics sector case was exactly our situation. I hired BIE the following month.&rdquo;">
+                &ldquo;Asistí escéptico y salí convencido. El caso del sector logístico fue exactamente nuestra situación. Contraté a BIE al mes siguiente.&rdquo;
+              </p>
+              <div class="event-testi-author">
+                <div class="event-testi-avatar" style="background:linear-gradient(135deg,#FFD700,#F59E0B);">R</div>
+                <div>
+                  <div class="event-testi-name">Roberto Salazar</div>
+                  <div class="event-testi-company" data-es="CEO, Logística Andina S.A." data-en="CEO, Logística Andina S.A.">CEO, Logística Andina S.A.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ ACCORDION -->
+        <section aria-labelledby="event-faq-heading" style="margin-bottom:3rem;">
+          <h2 id="event-faq-heading" data-animate="fade-up"
+            data-es="Preguntas frecuentes" data-en="Frequently Asked Questions">Preguntas frecuentes</h2>
+          <div class="accordion" style="margin-top:1.5rem;" data-animate="fade-up" data-delay="100">
+
+            <div class="accordion-item">
+              <button class="accordion-header"
+                data-es="¿Necesito conocimientos previos de BI o datos?" data-en="Do I need prior knowledge of BI or data?">
+                ¿Necesito conocimientos previos de BI o datos?
+              </button>
+              <div class="accordion-content">
+                <p data-es="No. El webinar está diseñado para gerentes y directivos que toman decisiones y quieren entender cómo los datos pueden mejorar su negocio. No se requiere conocimiento técnico." data-en="No. The webinar is designed for managers and executives who make decisions and want to understand how data can improve their business. No technical knowledge required.">No. El webinar está diseñado para gerentes y directivos que toman decisiones y quieren entender cómo los datos pueden mejorar su negocio. No se requiere conocimiento técnico.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header"
+                data-es="¿Recibiré la grabación si no puedo asistir en vivo?" data-en="Will I receive the recording if I can't attend live?">
+                ¿Recibiré la grabación si no puedo asistir en vivo?
+              </button>
+              <div class="accordion-content">
+                <p data-es="Sí. Todos los inscritos reciben acceso a la grabación completa del evento, disponible por 48 horas después de la transmisión en vivo." data-en="Yes. All registrants receive access to the full event recording, available for 48 hours after the live broadcast.">Sí. Todos los inscritos reciben acceso a la grabación completa del evento, disponible por 48 horas después de la transmisión en vivo.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header"
+                data-es="¿Qué plataforma se usa para el webinar?" data-en="What platform is used for the webinar?">
+                ¿Qué plataforma se usa para el webinar?
+              </button>
+              <div class="accordion-content">
+                <p data-es="El webinar se transmite por Zoom. Al inscribirte recibirás el enlace de acceso 24 horas antes del evento y un recordatorio 1 hora antes. No necesitas cuenta Zoom para unirte." data-en="The webinar is broadcast via Zoom. Upon registration you'll receive the access link 24 hours before the event and a reminder 1 hour before. You don't need a Zoom account to join.">El webinar se transmite por Zoom. Al inscribirte recibirás el enlace de acceso 24 horas antes del evento y un recordatorio 1 hora antes. No necesitas cuenta Zoom para unirte.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header"
+                data-es="¿Habrá más ediciones de este webinar?" data-en="Will there be more editions of this webinar?">
+                ¿Habrá más ediciones de este webinar?
+              </button>
+              <div class="accordion-content">
+                <p data-es="Organizamos webinars temáticos cada 2 meses. Si te suscribes a nuestro newsletter serás el primero en enterarte. También puedes seguirnos en LinkedIn para las próximas fechas." data-en="We organize thematic webinars every 2 months. If you subscribe to our newsletter you'll be the first to know. You can also follow us on LinkedIn for upcoming dates.">Organizamos webinars temáticos cada 2 meses. Si te suscribes a nuestro newsletter serás el primero en enterarte. También puedes seguirnos en LinkedIn para las próximas fechas.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header"
+                data-es="¿Habrá alguna presentación de ventas durante el evento?" data-en="Will there be any sales pitch during the event?">
+                ¿Habrá alguna presentación de ventas durante el evento?
+              </button>
+              <div class="accordion-content">
+                <p data-es="El contenido del webinar es 100% educativo. Al final mencionamos brevemente cómo BIE puede ayudarte si quieres ir más allá, pero no hay presión de ventas. El objetivo es que te vayas con valor real." data-en="The webinar content is 100% educational. At the end we briefly mention how BIE can help if you want to go further, but there's no sales pressure. The goal is for you to leave with real value.">El contenido del webinar es 100% educativo. Al final mencionamos brevemente cómo BIE puede ayudarte si quieres ir más allá, pero no hay presión de ventas. El objetivo es que te vayas con valor real.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- STICKY SIDEBAR (desktop only) -->
+      <aside aria-label="Registration sidebar" style="display:none;" class="event-sidebar-desktop">
+        <div class="reg-card">
+          <div class="reg-card-price">
+            <div class="price-free" data-es="GRATIS" data-en="FREE">GRATIS</div>
+            <div class="price-sub" data-es="Inscripción sin costo" data-en="No cost registration">Inscripción sin costo</div>
+          </div>
+          <p class="spots-left" data-es="⚡ Solo quedan 23 cupos disponibles" data-en="⚡ Only 23 spots remaining">⚡ Solo quedan 23 cupos disponibles</p>
+          <div class="spots-bar"><div class="spots-fill"></div></div>
+          <ul class="reg-includes">
+            <li data-es="Sesión en vivo de 2 horas" data-en="2-hour live session">Sesión en vivo de 2 horas</li>
+            <li data-es="Grabación disponible 48h" data-en="Recording available 48h">Grabación disponible 48h</li>
+            <li data-es="Certificado de participación" data-en="Participation certificate">Certificado de participación</li>
+            <li data-es="Recursos y plantillas descargables" data-en="Downloadable resources and templates">Recursos y plantillas descargables</li>
+            <li data-es="Q&amp;A con expertos BIE" data-en="Q&amp;A with BIE experts">Q&amp;A con expertos BIE</li>
+          </ul>
+          <a href="#registro" class="btn btn-primary" style="width:100%;text-align:center;display:block;"
+            data-es="Reservar mi cupo gratis" data-en="Reserve my free spot">Reservar mi cupo gratis</a>
+          <p style="text-align:center;font-size:0.8rem;color:var(--color-text-light);margin-top:0.75rem;"
+            data-es="Confirmación inmediata por correo" data-en="Immediate email confirmation">Confirmación inmediata por correo</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- REGISTRATION FORM -->
+  <section class="reg-form-section" id="registro" aria-labelledby="reg-form-heading">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:2rem;" data-animate="fade-up">
+        <h2 id="reg-form-heading"
+          data-es="Reserva tu cupo ahora" data-en="Reserve your spot now">Reserva tu cupo ahora</h2>
+        <p style="color:var(--color-text-medium);"
+          data-es="Completa el formulario y te enviamos el acceso al instante." data-en="Fill out the form and we'll send you access instantly.">
+          Completa el formulario y te enviamos el acceso al instante.
+        </p>
+      </div>
+      <div class="reg-form-card" data-animate="fade-up" data-delay="100">
+        <form name="event-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+          id="event-registration-form" novalidate>
+          <input type="hidden" name="form-name" value="event-registration">
+          <input type="text" name="bot-field" style="display:none" tabindex="-1" aria-hidden="true">
+
+          <div class="form-grid-2">
+
+            <div class="form-group">
+              <label for="reg-name" data-es="Nombre completo *" data-en="Full name *">Nombre completo *</label>
+              <input type="text" id="reg-name" name="name" required autocomplete="name"
+                data-es="Tu nombre completo" data-en="Your full name" placeholder="Tu nombre completo">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email" data-es="Correo electrónico *" data-en="Email address *">Correo electrónico *</label>
+              <input type="email" id="reg-email" name="email" required autocomplete="email"
+                data-es="correo@empresa.com" data-en="email@company.com" placeholder="correo@empresa.com">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-company" data-es="Empresa" data-en="Company">Empresa</label>
+              <input type="text" id="reg-company" name="company" autocomplete="organization"
+                data-es="Nombre de tu empresa" data-en="Your company name" placeholder="Nombre de tu empresa">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-title" data-es="Cargo / Posición" data-en="Job Title">Cargo / Posición</label>
+              <input type="text" id="reg-title" name="job-title" autocomplete="organization-title"
+                data-es="Ej: Gerente General, Director de TI" data-en="E.g., General Manager, IT Director" placeholder="Ej: Gerente General, Director de TI">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-phone" data-es="Teléfono / WhatsApp" data-en="Phone / WhatsApp">Teléfono / WhatsApp</label>
+              <input type="tel" id="reg-phone" name="phone" autocomplete="tel"
+                data-es="+593 99 000 0000" data-en="+593 99 000 0000" placeholder="+593 99 000 0000">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-source" data-es="¿Cómo nos conociste?" data-en="How did you hear about us?">¿Cómo nos conociste?</label>
+              <select id="reg-source" name="referral-source">
+                <option value="" data-es="Selecciona una opción" data-en="Select an option">Selecciona una opción</option>
+                <option value="linkedin" data-es="LinkedIn" data-en="LinkedIn">LinkedIn</option>
+                <option value="google" data-es="Búsqueda en Google" data-en="Google Search">Búsqueda en Google</option>
+                <option value="referral" data-es="Recomendación de un colega" data-en="Colleague referral">Recomendación de un colega</option>
+                <option value="instagram" data-es="Instagram" data-en="Instagram">Instagram</option>
+                <option value="email" data-es="Correo electrónico" data-en="Email">Correo electrónico</option>
+                <option value="other" data-es="Otro" data-en="Other">Otro</option>
+              </select>
+            </div>
+
+            <div class="form-group form-row-full">
+              <label data-es="Modalidad de asistencia" data-en="Attendance mode">Modalidad de asistencia</label>
+              <div class="mode-options">
+                <label class="mode-option">
+                  <input type="radio" name="attendance-mode" value="live" checked>
+                  <span data-es="En vivo (recomendado)" data-en="Live (recommended)">En vivo (recomendado)</span>
+                </label>
+                <label class="mode-option">
+                  <input type="radio" name="attendance-mode" value="recording">
+                  <span data-es="Solo grabación" data-en="Recording only">Solo grabación</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group form-row-full">
+              <label class="checkbox-label" style="display:flex;align-items:flex-start;gap:0.625rem;cursor:pointer;">
+                <input type="checkbox" name="updates" value="yes" style="margin-top:0.15rem;accent-color:var(--color-accent-blue);flex-shrink:0;">
+                <span style="font-size:0.875rem;color:var(--color-text-medium);"
+                  data-es="Deseo recibir recordatorios del evento y novedades de BIE por correo (sin spam)."
+                  data-en="I want to receive event reminders and BIE updates by email (no spam).">
+                  Deseo recibir recordatorios del evento y novedades de BIE por correo (sin spam).
+                </span>
+              </label>
+            </div>
+
+          </div>
+
+          <div style="margin-top:1.5rem;">
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:0.875rem 2rem;"
+              data-es="Confirmar inscripción gratuita" data-en="Confirm free registration">Confirmar inscripción gratuita</button>
+          </div>
+
+          <p style="text-align:center;font-size:0.8125rem;color:var(--color-text-light);margin-top:0.875rem;"
+            data-es="Al inscribirte aceptas nuestra política de privacidad. Tus datos no serán compartidos."
+            data-en="By registering you accept our privacy policy. Your data will not be shared.">
+            Al inscribirte aceptas nuestra política de privacidad. Tus datos no serán compartidos.
+          </p>
+
+          <div class="form-success" id="event-success" role="alert" aria-live="polite" hidden>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" aria-hidden="true" style="margin-bottom:0.75rem;"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3 data-es="¡Inscripción confirmada!" data-en="Registration confirmed!">¡Inscripción confirmada!</h3>
+            <p data-es="Revisa tu correo — te enviamos el enlace de Zoom y los materiales preparatorios." data-en="Check your email — we're sending you the Zoom link and preparatory materials.">Revisa tu correo — te enviamos el enlace de Zoom y los materiales preparatorios.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section" aria-labelledby="cta-event-heading">
+    <div class="container cta-inner" data-animate="fade-up">
+      <div>
+        <h2 id="cta-event-heading"
+          data-es="¿Prefieres una consulta 1:1?" data-en="Prefer a 1:1 consultation?">¿Prefieres una consulta 1:1?</h2>
+        <p data-es="Agenda una llamada gratuita de 30 minutos con nuestro equipo y recibe un diagnóstico personalizado para tu empresa." data-en="Schedule a free 30-minute call with our team and receive a personalized diagnosis for your company.">Agenda una llamada gratuita de 30 minutos con nuestro equipo y recibe un diagnóstico personalizado para tu empresa.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="contacto.html" class="btn btn-white"
+          data-es="Agendar llamada gratuita" data-en="Schedule free call">Agendar llamada gratuita</a>
+        <a href="servicios.html" class="btn btn-outline-white"
+          data-es="Ver servicios" data-en="View services">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" aria-label="BIE Home">
+            <img src="assets/icons/logo.svg" alt="BIE" width="120" height="40" loading="lazy">
+          </a>
+          <p data-es="Transformamos datos en decisiones estratégicas para empresas ecuatorianas."
+             data-en="We transform data into strategic decisions for Ecuadorian companies.">
+            Transformamos datos en decisiones estratégicas para empresas ecuatorianas.
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="Services">
+          <h3 data-es="Servicios" data-en="Services">Servicios</h3>
+          <ul role="list">
+            <li><a href="servicios.html" data-es="Estrategia de BI" data-en="BI Strategy">Estrategia de BI</a></li>
+            <li><a href="servicios.html" data-es="Análisis de Datos" data-en="Data Analytics">Análisis de Datos</a></li>
+            <li><a href="servicios.html" data-es="Transformación Digital" data-en="Digital Transformation">Transformación Digital</a></li>
+            <li><a href="servicios.html" data-es="Capacitación" data-en="Training">Capacitación</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Company">
+          <h3 data-es="Empresa" data-en="Company">Empresa</h3>
+          <ul role="list">
+            <li><a href="nosotros.html" data-es="Nosotros" data-en="About Us">Nosotros</a></li>
+            <li><a href="como-funciona.html" data-es="Metodología" data-en="Methodology">Metodología</a></li>
+            <li><a href="blog.html" data-es="Blog" data-en="Blog">Blog</a></li>
+            <li><a href="evento.html" data-es="Eventos" data-en="Events">Eventos</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h3 data-es="Contacto" data-en="Contact">Contacto</h3>
+          <ul role="list">
+            <li>
+              <a href="https://wa.me/593998825303" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 18.88a7.945 7.945 0 01-3.793-.965l-4.205 1.104 1.126-4.111a7.955 7.955 0 01-1.063-3.969C4.094 7.067 7.748 3.413 12.029 3.413c4.281 0 7.935 3.654 7.935 7.935-.001 4.282-3.654 7.532-7.935 7.532z"/></svg>
+                +593 99 882 5303
+              </a>
+            </li>
+            <li><a href="contacto.html" data-es="Formulario de contacto" data-en="Contact form">Formulario de contacto</a></li>
+            <li><span>Ecuador</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-es="© 2024 BIE Business Intelligence Enhancer. Todos los derechos reservados."
+           data-en="© 2024 BIE Business Intelligence Enhancer. All rights reserved.">
+          © 2024 BIE Business Intelligence Enhancer. Todos los derechos reservados.
+        </p>
+        <div class="footer-legal">
+          <a href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+          <a href="#" data-es="Términos" data-en="Terms">Términos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/593998825303" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 18.88a7.945 7.945 0 01-3.793-.965l-4.205 1.104 1.126-4.111a7.955 7.955 0 01-1.063-3.969C4.094 7.067 7.748 3.413 12.029 3.413c4.281 0 7.935 3.654 7.935 7.935-.001 4.282-3.654 7.532-7.935 7.532z"/></svg>
+  </a>
+
+  <script>
+    // Show sticky sidebar only on desktop
+    (function() {
+      var sidebar = document.querySelector('.event-sidebar-desktop');
+      if (sidebar && window.innerWidth >= 1024) { sidebar.style.display = 'block'; }
+      window.addEventListener('resize', function() {
+        if (sidebar) { sidebar.style.display = window.innerWidth >= 1024 ? 'block' : 'none'; }
+      });
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BIE - Business Intelligence Enhancer. Consultora de inteligencia empresarial en Ecuador. Transformamos datos en decisiones estratégicas.">
+  <meta name="keywords" content="business intelligence, inteligencia empresarial, consultoría datos, Ecuador, BI, analytics">
+  <meta name="author" content="BIE Business Intelligence Enhancer">
+  <meta property="og:title" content="BIE — Business Intelligence Enhancer | Ecuador">
+  <meta property="og:description" content="Transformamos datos en decisiones estratégicas para empresas ecuatorianas.">
+  <meta property="og:url" content="https://bie-website.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bie-website.netlify.app/">
+  <title>BIE — Business Intelligence Enhancer | Ecuador</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BIE Business Intelligence Enhancer",
+    "url": "https://bie-website.netlify.app",
+    "logo": "https://bie-website.netlify.app/assets/icons/logo.svg",
+    "description": "Consultora de inteligencia empresarial en Ecuador",
+    "address": { "@type": "PostalAddress", "addressCountry": "EC" },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+593-99-882-5303",
+      "contactType": "customer service",
+      "availableLanguage": ["Spanish", "English"]
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="BIE Home">
+        <img src="assets/icons/logo.svg" alt="BIE Business Intelligence Enhancer" width="120" height="40" loading="eager">
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+        <li><a href="como-funciona.html" data-es="Cómo Funciona" data-en="How It Works">Cómo Funciona</a></li>
+        <li><a href="nosotros.html" data-es="Nosotros" data-en="About Us">Nosotros</a></li>
+        <li><a href="blog.html" data-es="Blog" data-en="Blog">Blog</a></li>
+        <li><a href="evento.html" data-es="Eventos" data-en="Events">Eventos</a></li>
+        <li><a href="contacto.html" class="btn btn-primary btn-sm" data-es="Contactar" data-en="Contact Us">Contactar</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="lang-toggle" id="lang-btn" aria-label="Toggle language">
+          <span id="lang-indicator">ES</span>
+        </button>
+        <button class="nav-hamburger" id="nav-toggle" aria-expanded="false" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-labelledby="hero-heading">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-badge" data-animate="fade-up">
+        <span class="badge-dot accent-yellow"></span>
+        <span data-es="Consultora líder en Ecuador" data-en="Leading Consultancy in Ecuador">Consultora líder en Ecuador</span>
+      </div>
+      <h1 id="hero-heading" data-animate="fade-up" data-delay="100">
+        <span data-es="Transforma tus datos en" data-en="Transform your data into">Transforma tus datos en</span><br>
+        <span class="text-accent" data-es="decisiones estratégicas" data-en="strategic decisions">decisiones estratégicas</span>
+      </h1>
+      <p class="hero-sub" data-animate="fade-up" data-delay="200"
+        data-es="Ayudamos a empresas ecuatorianas a aprovechar el poder de la inteligencia empresarial para crecer con datos, no con suposiciones."
+        data-en="We help Ecuadorian companies harness the power of business intelligence to grow with data, not assumptions.">
+        Ayudamos a empresas ecuatorianas a aprovechar el poder de la inteligencia empresarial para crecer con datos, no con suposiciones.
+      </p>
+      <div class="hero-actions" data-animate="fade-up" data-delay="300">
+        <a href="contacto.html" class="btn btn-primary btn-lg" data-es="Empieza Hoy" data-en="Start Today">Empieza Hoy</a>
+        <a href="como-funciona.html" class="btn btn-secondary btn-lg" data-es="Ver Metodología" data-en="See Methodology">Ver Metodología</a>
+      </div>
+      <div class="hero-trust" data-animate="fade-up" data-delay="400">
+        <span data-es="Con la confianza de" data-en="Trusted by">Con la confianza de</span>
+        <strong data-es="+50 empresas" data-en="+50 companies">+50 empresas</strong>
+        <span data-es="en Ecuador" data-en="in Ecuador">en Ecuador</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section" aria-label="Company statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-animate="fade-up">
+          <span class="stat-number" data-target="50" data-suffix="+">0+</span>
+          <span class="stat-label" data-es="Empresas atendidas" data-en="Companies served">Empresas atendidas</span>
+        </div>
+        <div class="stat-item" data-animate="fade-up" data-delay="100">
+          <span class="stat-number" data-target="95" data-suffix="%">0%</span>
+          <span class="stat-label" data-es="Satisfacción del cliente" data-en="Client satisfaction">Satisfacción del cliente</span>
+        </div>
+        <div class="stat-item" data-animate="fade-up" data-delay="200">
+          <span class="stat-number" data-target="5" data-suffix=" años">0 años</span>
+          <span class="stat-label" data-es="De experiencia" data-en="Years of experience">De experiencia</span>
+        </div>
+        <div class="stat-item" data-animate="fade-up" data-delay="300">
+          <span class="stat-number" data-target="120" data-suffix="+">0+</span>
+          <span class="stat-label" data-es="Proyectos completados" data-en="Projects completed">Proyectos completados</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services-preview section" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag" data-es="Nuestros Servicios" data-en="Our Services">Nuestros Servicios</span>
+        <h2 id="services-heading"
+          data-es="Todo lo que necesitas para crecer con inteligencia"
+          data-en="Everything you need to grow intelligently">
+          Todo lo que necesitas para crecer con inteligencia
+        </h2>
+        <p data-es="Desde estrategia de datos hasta implementación completa, cubrimos cada fase de tu transformación digital."
+           data-en="From data strategy to full implementation, we cover every phase of your digital transformation.">
+          Desde estrategia de datos hasta implementación completa, cubrimos cada fase de tu transformación digital.
+        </p>
+      </div>
+      <div class="services-grid grid-3" role="list">
+        <article class="card service-card" data-animate="fade-up" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <h3 data-es="Estrategia de BI" data-en="BI Strategy">Estrategia de BI</h3>
+          <p data-es="Diseñamos la hoja de ruta de inteligencia empresarial alineada a tus objetivos de negocio."
+             data-en="We design your business intelligence roadmap aligned to your business objectives.">
+            Diseñamos la hoja de ruta de inteligencia empresarial alineada a tus objetivos de negocio.
+          </p>
+          <a href="servicios.html" class="card-link" data-es="Saber más →" data-en="Learn more →">Saber más →</a>
+        </article>
+        <article class="card service-card" data-animate="fade-up" data-delay="100" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          </div>
+          <h3 data-es="Análisis de Datos" data-en="Data Analytics">Análisis de Datos</h3>
+          <p data-es="Convertimos tus datos en insights accionables con dashboards claros y reportes ejecutivos."
+             data-en="We convert your data into actionable insights with clear dashboards and executive reports.">
+            Convertimos tus datos en insights accionables con dashboards claros y reportes ejecutivos.
+          </p>
+          <a href="servicios.html" class="card-link" data-es="Saber más →" data-en="Learn more →">Saber más →</a>
+        </article>
+        <article class="card service-card" data-animate="fade-up" data-delay="200" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <h3 data-es="Transformación Digital" data-en="Digital Transformation">Transformación Digital</h3>
+          <p data-es="Guiamos tu empresa en la adopción de tecnologías de datos de manera ágil y sostenible."
+             data-en="We guide your company in adopting data technologies in an agile and sustainable way.">
+            Guiamos tu empresa en la adopción de tecnologías de datos de manera ágil y sostenible.
+          </p>
+          <a href="servicios.html" class="card-link" data-es="Saber más →" data-en="Learn more →">Saber más →</a>
+        </article>
+      </div>
+      <div class="section-cta" data-animate="fade-up">
+        <a href="servicios.html" class="btn btn-outline" data-es="Ver todos los servicios" data-en="View all services">Ver todos los servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS PREVIEW -->
+  <section class="how-preview section section-alt" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="how-inner">
+        <div class="how-text" data-animate="fade-right">
+          <span class="section-tag" data-es="Metodología" data-en="Methodology">Metodología</span>
+          <h2 id="how-heading" data-es="Un proceso probado en 5 fases" data-en="A proven 5-phase process">Un proceso probado en 5 fases</h2>
+          <p data-es="Nuestra metodología garantiza resultados medibles desde el primer mes. Sin sorpresas, sin demoras."
+             data-en="Our methodology guarantees measurable results from the first month. No surprises, no delays.">
+            Nuestra metodología garantiza resultados medibles desde el primer mes. Sin sorpresas, sin demoras.
+          </p>
+          <ol class="how-steps" role="list">
+            <li data-animate="fade-right" data-delay="100">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div>
+                <strong data-es="Diagnóstico" data-en="Discovery">Diagnóstico</strong>
+                <p data-es="Analizamos tu situación actual e identificamos oportunidades de mejora."
+                   data-en="We analyze your current situation and identify improvement opportunities.">
+                  Analizamos tu situación actual e identificamos oportunidades de mejora.
+                </p>
+              </div>
+            </li>
+            <li data-animate="fade-right" data-delay="200">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div>
+                <strong data-es="Estrategia" data-en="Strategy">Estrategia</strong>
+                <p data-es="Diseñamos el plan de acción personalizado para tu empresa."
+                   data-en="We design a customized action plan for your company.">
+                  Diseñamos el plan de acción personalizado para tu empresa.
+                </p>
+              </div>
+            </li>
+            <li data-animate="fade-right" data-delay="300">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div>
+                <strong data-es="Implementación" data-en="Implementation">Implementación</strong>
+                <p data-es="Ejecutamos con metodología ágil, entregando valor en cada sprint."
+                   data-en="We execute with agile methodology, delivering value in every sprint.">
+                  Ejecutamos con metodología ágil, entregando valor en cada sprint.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <a href="como-funciona.html" class="btn btn-primary" data-es="Ver proceso completo" data-en="See full process">Ver proceso completo</a>
+        </div>
+        <div class="how-visual" data-animate="fade-left">
+          <div style="background: linear-gradient(135deg, #4A90E2 0%, #2C3E50 100%); height: 400px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag" data-es="Testimonios" data-en="Testimonials">Testimonios</span>
+        <h2 id="testimonials-heading" data-es="Lo que dicen nuestros clientes" data-en="What our clients say">Lo que dicen nuestros clientes</h2>
+      </div>
+      <div class="testimonials-carousel" id="testimonials-track" role="region" aria-label="Testimonials">
+        <div class="testimonial-card" data-animate="fade-up">
+          <blockquote>
+            <p data-es="&ldquo;BIE transformó completamente la forma en que tomamos decisiones. Ahora tenemos datos en tiempo real y nuestro equipo actúa con confianza.&rdquo;"
+               data-en="&ldquo;BIE completely transformed how we make decisions. We now have real-time data and our team acts with confidence.&rdquo;">
+              &ldquo;BIE transformó completamente la forma en que tomamos decisiones. Ahora tenemos datos en tiempo real y nuestro equipo actúa con confianza.&rdquo;
+            </p>
+          </blockquote>
+          <footer class="testimonial-author">
+            <div style="width:48px;height:48px;border-radius:50%;background:#4A90E2;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;flex-shrink:0;">M</div>
+            <div>
+              <cite>María González</cite>
+              <span data-es="Gerente General, Empresa ABC" data-en="General Manager, ABC Company">Gerente General, Empresa ABC</span>
+            </div>
+          </footer>
+        </div>
+        <div class="testimonial-card" data-animate="fade-up" data-delay="100">
+          <blockquote>
+            <p data-es="&ldquo;El ROI fue visible en el primer trimestre. El equipo de BIE entiende nuestro negocio y nos entregó exactamente lo que necesitábamos.&rdquo;"
+               data-en="&ldquo;ROI was visible in the first quarter. BIE's team understands our business and delivered exactly what we needed.&rdquo;">
+              &ldquo;El ROI fue visible en el primer trimestre. El equipo de BIE entiende nuestro negocio y nos entregó exactamente lo que necesitábamos.&rdquo;
+            </p>
+          </blockquote>
+          <footer class="testimonial-author">
+            <div style="width:48px;height:48px;border-radius:50%;background:#E74C3C;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;flex-shrink:0;">C</div>
+            <div>
+              <cite>Carlos Mendoza</cite>
+              <span data-es="Director Financiero, XYZ Corp" data-en="Financial Director, XYZ Corp">Director Financiero, XYZ Corp</span>
+            </div>
+          </footer>
+        </div>
+        <div class="testimonial-card" data-animate="fade-up" data-delay="200">
+          <blockquote>
+            <p data-es="&ldquo;Profesionales de primer nivel. Nos guiaron paso a paso y nuestro equipo adoptó las nuevas herramientas sin dificultad.&rdquo;"
+               data-en="&ldquo;Top-notch professionals. They guided us step by step and our team adopted the new tools without difficulty.&rdquo;">
+              &ldquo;Profesionales de primer nivel. Nos guiaron paso a paso y nuestro equipo adoptó las nuevas herramientas sin dificultad.&rdquo;
+            </p>
+          </blockquote>
+          <footer class="testimonial-author">
+            <div style="width:48px;height:48px;border-radius:50%;background:#FFD700;display:flex;align-items:center;justify-content:center;color:#2C3E50;font-weight:700;font-size:18px;flex-shrink:0;">A</div>
+            <div>
+              <cite>Ana Lucía Paredes</cite>
+              <span data-es="CEO, Startup Innovate" data-en="CEO, Startup Innovate">CEO, Startup Innovate</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+      <div class="carousel-controls" role="group" aria-label="Carousel controls">
+        <button class="carousel-btn" id="prev-btn" aria-label="Previous">&#8592;</button>
+        <div class="carousel-dots" role="tablist">
+          <button class="dot active" role="tab" aria-selected="true" aria-label="1"></button>
+          <button class="dot" role="tab" aria-selected="false" aria-label="2"></button>
+          <button class="dot" role="tab" aria-selected="false" aria-label="3"></button>
+        </div>
+        <button class="carousel-btn" id="next-btn" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section section section-alt" aria-labelledby="newsletter-heading">
+    <div class="container">
+      <div class="newsletter-inner" data-animate="fade-up">
+        <div class="newsletter-text">
+          <h2 id="newsletter-heading" data-es="Mantente al día con el BI" data-en="Stay current with BI">Mantente al día con el BI</h2>
+          <p data-es="Recibe insights, casos de uso y tendencias de inteligencia empresarial directamente en tu correo."
+             data-en="Receive BI insights, use cases and trends directly in your inbox.">
+            Recibe insights, casos de uso y tendencias de inteligencia empresarial directamente en tu correo.
+          </p>
+        </div>
+        <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="newsletter-form" id="newsletter-form" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="text" name="bot-field" style="display:none" tabindex="-1" aria-hidden="true">
+          <div class="form-group-inline">
+            <label for="newsletter-email" class="sr-only">Email</label>
+            <input type="email" id="newsletter-email" name="email" required autocomplete="email"
+              data-es="Tu correo electrónico" data-en="Your email address" placeholder="Tu correo electrónico">
+            <button type="submit" class="btn btn-primary" data-es="Suscribirme" data-en="Subscribe">Suscribirme</button>
+          </div>
+          <p class="form-disclaimer" data-es="Sin spam. Cancela cuando quieras." data-en="No spam. Cancel anytime.">Sin spam. Cancela cuando quieras.</p>
+          <div class="form-success" id="newsletter-success" role="alert" aria-live="polite" hidden>
+            <p data-es="¡Gracias! Revisa tu correo para confirmar." data-en="Thank you! Check your email to confirm.">¡Gracias! Revisa tu correo para confirmar.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" aria-label="BIE Home">
+            <img src="assets/icons/logo.svg" alt="BIE" width="120" height="40" loading="lazy">
+          </a>
+          <p data-es="Transformamos datos en decisiones estratégicas para empresas ecuatorianas."
+             data-en="We transform data into strategic decisions for Ecuadorian companies.">
+            Transformamos datos en decisiones estratégicas para empresas ecuatorianas.
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="Services">
+          <h3 data-es="Servicios" data-en="Services">Servicios</h3>
+          <ul role="list">
+            <li><a href="servicios.html" data-es="Estrategia de BI" data-en="BI Strategy">Estrategia de BI</a></li>
+            <li><a href="servicios.html" data-es="Análisis de Datos" data-en="Data Analytics">Análisis de Datos</a></li>
+            <li><a href="servicios.html" data-es="Transformación Digital" data-en="Digital Transformation">Transformación Digital</a></li>
+            <li><a href="servicios.html" data-es="Capacitación" data-en="Training">Capacitación</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Company">
+          <h3 data-es="Empresa" data-en="Company">Empresa</h3>
+          <ul role="list">
+            <li><a href="nosotros.html" data-es="Nosotros" data-en="About Us">Nosotros</a></li>
+            <li><a href="como-funciona.html" data-es="Metodología" data-en="Methodology">Metodología</a></li>
+            <li><a href="blog.html" data-es="Blog" data-en="Blog">Blog</a></li>
+            <li><a href="evento.html" data-es="Eventos" data-en="Events">Eventos</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h3 data-es="Contacto" data-en="Contact">Contacto</h3>
+          <ul role="list">
+            <li>
+              <a href="https://wa.me/593998825303" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 18.88a7.945 7.945 0 01-3.793-.965l-4.205 1.104 1.126-4.111a7.955 7.955 0 01-1.063-3.969C4.094 7.067 7.748 3.413 12.029 3.413c4.281 0 7.935 3.654 7.935 7.935-.001 4.282-3.654 7.532-7.935 7.532z"/></svg>
+                +593 99 882 5303
+              </a>
+            </li>
+            <li><a href="contacto.html" data-es="Formulario de contacto" data-en="Contact form">Formulario de contacto</a></li>
+            <li><span>Ecuador</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-es="© 2024 BIE Business Intelligence Enhancer. Todos los derechos reservados."
+           data-en="© 2024 BIE Business Intelligence Enhancer. All rights reserved.">
+          © 2024 BIE Business Intelligence Enhancer. Todos los derechos reservados.
+        </p>
+        <div class="footer-legal">
+          <a href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+          <a href="#" data-es="Términos" data-en="Terms">Términos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/593998825303" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 18.88a7.945 7.945 0 01-3.793-.965l-4.205 1.104 1.126-4.111a7.955 7.955 0 01-1.063-3.969C4.094 7.067 7.748 3.413 12.029 3.413c4.281 0 7.935 3.654 7.935 7.935-.001 4.282-3.654 7.532-7.935 7.532z"/></svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</body>
+</html>

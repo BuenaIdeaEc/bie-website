@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog de BIE: insights, casos de uso, guías prácticas y tendencias de Business Intelligence para empresas ecuatorianas.">
+  <meta property="og:title" content="Blog de Business Intelligence | BIE Ecuador">
+  <meta property="og:url" content="https://bie-website.netlify.app/blog.html">
+  <link rel="canonical" href="https://bie-website.netlify.app/blog.html">
+  <title>Blog — BIE Business Intelligence Enhancer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Blog BIE",
+    "description": "Insights y guías de Business Intelligence para empresas ecuatorianas",
+    "url": "https://bie-website.netlify.app/blog.html",
+    "publisher": { "@type": "Organization", "name": "BIE Business Intelligence Enhancer" }
+  }
+  </script>
+  <style>
+    .blog-layout { display: grid; gap: var(--spacing-2xl); }
+    @media (min-width: 1024px) { .blog-layout { grid-template-columns: 1fr 300px; } }
+    .sidebar-widget { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--spacing-lg); margin-bottom: var(--spacing-lg); }
+    .sidebar-widget h3 { font-size: var(--font-size-base); margin-bottom: var(--spacing-md); }
+    .category-list { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+    .category-btn { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: var(--radius-md); background: var(--color-secondary); border: none; cursor: pointer; font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-dark); transition: all var(--transition-fast); }
+    .category-btn:hover, .category-btn.active { background: var(--color-text-dark); color: white; }
+    .category-count { font-size: var(--font-size-xs); opacity: 0.7; }
+    .featured-post { border: 2px solid var(--color-accent-yellow); }
+    .featured-label { display: inline-flex; align-items: center; gap: var(--spacing-xs); font-size: var(--font-size-xs); font-weight: 700; color: #B8860B; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--spacing-sm); }
+    .pagination { display: flex; align-items: center; justify-content: center; gap: var(--spacing-sm); margin-top: var(--spacing-2xl); }
+    .page-btn { width: 40px; height: 40px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border); background: var(--color-white); font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-dark); cursor: pointer; transition: all var(--transition-fast); }
+    .page-btn:hover, .page-btn.active { background: var(--color-text-dark); color: white; border-color: var(--color-text-dark); }
+  </style>
+</head>
+<body>
+
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="BIE Home">
+        <img src="assets/icons/logo.svg" alt="BIE" width="120" height="40" loading="eager">
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+        <li><a href="como-funciona.html" data-es="Cómo Funciona" data-en="How It Works">Cómo Funciona</a></li>
+        <li><a href="nosotros.html" data-es="Nosotros" data-en="About Us">Nosotros</a></li>
+        <li><a href="blog.html" data-es="Blog" data-en="Blog">Blog</a></li>
+        <li><a href="evento.html" data-es="Eventos" data-en="Events">Eventos</a></li>
+        <li><a href="contacto.html" class="btn btn-primary btn-sm" data-es="Contactar" data-en="Contact Us">Contactar</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="lang-toggle" id="lang-btn" aria-label="Toggle language"><span id="lang-indicator">ES</span></button>
+        <button class="nav-hamburger" id="nav-toggle" aria-expanded="false" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" aria-labelledby="page-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+        <span>›</span>
+        <span data-es="Blog" data-en="Blog">Blog</span>
+      </nav>
+      <h1 id="page-heading" data-animate="fade-up"
+        data-es="Insights para crecer con datos"
+        data-en="Insights to grow with data">
+        Insights para crecer con datos
+      </h1>
+      <p data-animate="fade-up" data-delay="100"
+        data-es="Guías prácticas, casos de uso reales y tendencias de BI para empresas ecuatorianas."
+        data-en="Practical guides, real use cases and BI trends for Ecuadorian companies.">
+        Guías prácticas, casos de uso reales y tendencias de BI para empresas ecuatorianas.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOG CONTENT -->
+  <section class="section" aria-label="Blog posts">
+    <div class="container">
+      <div class="blog-layout">
+
+        <!-- MAIN CONTENT -->
+        <main>
+          <!-- FEATURED POST -->
+          <article class="card blog-card featured-post" data-animate="fade-up" style="margin-bottom: var(--spacing-2xl);">
+            <div class="blog-thumb" style="height: 240px; background: linear-gradient(135deg, #4A90E2 0%, #2C3E50 100%); border-radius: var(--radius-lg) var(--radius-lg) 0 0; display: flex; align-items: center; justify-content: center;">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </div>
+            <div class="blog-body">
+              <p class="featured-label">⭐ <span data-es="Artículo destacado" data-en="Featured article">Artículo destacado</span></p>
+              <div class="blog-meta">
+                <span class="blog-category" data-es="Guías Prácticas" data-en="Practical Guides">Guías Prácticas</span>
+                <span data-es="12 min lectura" data-en="12 min read">12 min lectura</span>
+                <time datetime="2024-11-15" data-es="15 Nov 2024" data-en="Nov 15, 2024">15 Nov 2024</time>
+              </div>
+              <h2 style="font-size: var(--font-size-2xl); margin-bottom: var(--spacing-md);">
+                <a href="#" data-es="Cómo implementar un sistema de BI desde cero en una PYME ecuatoriana"
+                   data-en="How to implement a BI system from scratch in an Ecuadorian SME">
+                  Cómo implementar un sistema de BI desde cero en una PYME ecuatoriana
+                </a>
+              </h2>
+              <p data-es="Una guía paso a paso con ejemplos reales de empresas en Quito y Guayaquil. Desde el diagnóstico hasta el primer dashboard funcional en 6 semanas."
+                 data-en="A step-by-step guide with real examples from companies in Quito and Guayaquil. From diagnosis to the first functional dashboard in 6 weeks.">
+                Una guía paso a paso con ejemplos reales de empresas en Quito y Guayaquil.
+              </p>
+              <a href="#" class="btn btn-primary" style="margin-top: var(--spacing-lg); align-self: flex-start;"
+                data-es="Leer artículo completo" data-en="Read full article">Leer artículo completo</a>
+            </div>
+          </article>
+
+          <!-- POSTS GRID -->
+          <div class="grid-3" style="margin-bottom: var(--spacing-xl);">
+
+            <article class="card blog-card" data-animate="fade-up">
+              <div class="blog-thumb" style="height: 180px; background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.05) 100%); display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span class="blog-category" data-es="Tendencias BI" data-en="BI Trends">Tendencias BI</span>
+                  <span data-es="8 min" data-en="8 min">8 min</span>
+                </div>
+                <h3><a href="#" data-es="Power BI vs Tableau en 2024: ¿Cuál elegir para tu empresa?" data-en="Power BI vs Tableau in 2024: Which to choose for your company?">Power BI vs Tableau en 2024: ¿Cuál elegir?</a></h3>
+                <p data-es="Comparativa técnica y de costos adaptada al mercado ecuatoriano." data-en="Technical and cost comparison adapted to the Ecuadorian market.">Comparativa técnica y de costos adaptada al mercado ecuatoriano.</p>
+                <a href="#" class="blog-read-more" data-es="Leer más →" data-en="Read more →">Leer más →</a>
+              </div>
+            </article>
+
+            <article class="card blog-card" data-animate="fade-up" data-delay="100">
+              <div class="blog-thumb" style="height: 180px; background: linear-gradient(135deg, rgba(74,144,226,0.2) 0%, rgba(74,144,226,0.05) 100%); display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4A90E2" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span class="blog-category" data-es="Casos de Uso" data-en="Use Cases">Casos de Uso</span>
+                  <span data-es="6 min" data-en="6 min">6 min</span>
+                </div>
+                <h3><a href="#" data-es="Caso real: Cómo una distribuidora redujo su inventario en 30%" data-en="Real case: How a distributor reduced inventory by 30%">Caso real: Distribuidora reduce inventario en 30%</a></h3>
+                <p data-es="Implementamos un sistema de predicción de demanda y estos fueron los resultados." data-en="We implemented a demand prediction system and these were the results.">Implementamos predicción de demanda y estos fueron los resultados.</p>
+                <a href="#" class="blog-read-more" data-es="Leer más →" data-en="Read more →">Leer más →</a>
+              </div>
+            </article>
+
+            <article class="card blog-card" data-animate="fade-up" data-delay="200">
+              <div class="blog-thumb" style="height: 180px; background: linear-gradient(135deg, rgba(231,76,60,0.15) 0%, rgba(231,76,60,0.03) 100%); display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E74C3C" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span class="blog-category" data-es="Guías Prácticas" data-en="Practical Guides">Guías Prácticas</span>
+                  <span data-es="5 min" data-en="5 min">5 min</span>
+                </div>
+                <h3><a href="#" data-es="Los 5 KPIs que toda empresa debe medir (y cómo calcularlos)" data-en="The 5 KPIs every company should measure (and how to calculate them)">Los 5 KPIs que toda empresa debe medir</a></h3>
+                <p data-es="Guía práctica con fórmulas y benchmarks del mercado ecuatoriano." data-en="Practical guide with formulas and Ecuadorian market benchmarks.">Guía práctica con fórmulas y benchmarks locales.</p>
+                <a href="#" class="blog-read-more" data-es="Leer más →" data-en="Read more →">Leer más →</a>
+              </div>
+            </article>
+
+            <article class="card blog-card" data-animate="fade-up">
+              <div class="blog-thumb" style="height: 180px; background: var(--color-secondary); display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-light)" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span class="blog-category" data-es="Tendencias BI" data-en="BI Trends">Tendencias BI</span>
+                  <span data-es="7 min" data-en="7 min">7 min</span>
+                </div>
+                <h3><a href="#" data-es="IA en Business Intelligence: qué es real y qué es hype en 2024" data-en="AI in Business Intelligence: what's real and what's hype in 2024">IA en BI: qué es real y qué es hype</a></h3>
+                <p data-es="Análisis honesto de qué herramientas de IA realmente agregan valor hoy." data-en="Honest analysis of which AI tools actually add value today.">Análisis honesto de qué herramientas de IA realmente funcionan.</p>
+                <a href="#" class="blog-read-more" data-es="Leer más →" data-en="Read more →">Leer más →</a>
+              </div>
+            </article>
+
+            <article class="card blog-card" data-animate="fade-up" data-delay="100">
+              <div class="blog-thumb" style="height: 180px; background: var(--color-secondary); display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-light)" stroke-width="1.5"><path d="M2 20h20M6 20V10l6-6 6 6v10"/></svg>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span class="blog-category" data-es="Casos de Uso" data-en="Use Cases">Casos de Uso</span>
+                  <span data-es="9 min" data-en="9 min">9 min</span>
+                </div>
+                <h3><a href="#" data-es="Del Excel al BI: la transformación de una empresa familiar en Quito" data-en="From Excel to BI: the transformation of a family business in Quito">Del Excel al BI: transformación de empresa familiar</a></h3>
+                <p data-es="Historia real de cómo en 8 semanas reemplazamos 47 hojas de Excel por un dashboard." data-en="Real story of how we replaced 47 Excel sheets with a dashboard in 8 weeks.">En 8 semanas reemplazamos 47 hojas de Excel por un dashboard.</p>
+                <a href="#" class="blog-read-more" data-es="Leer más →" data-en="Read more →">Leer más →</a>
+              </div>
+            </article>
+
+            <article class="card blog-card" data-animate="fade-up" data-delay="200">
+              <div class="blog-thumb" style="height: 180px; background: var(--color-secondary); display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-light)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span class="blog-category" data-es="Guías Prácticas" data-en="Practical Guides">Guías Prácticas</span>
+                  <span data-es="4 min" data-en="4 min">4 min</span>
+                </div>
+                <h3><a href="#" data-es="Cómo convencer a tu directorio de invertir en BI (con números)" data-en="How to convince your board to invest in BI (with numbers)">Cómo convencer a tu directorio de invertir en BI</a></h3>
+                <p data-es="Plantilla de ROI y argumentos clave para presentar ante tomadores de decisión." data-en="ROI template and key arguments to present to decision makers.">Plantilla de ROI para presentar ante tomadores de decisión.</p>
+                <a href="#" class="blog-read-more" data-es="Leer más →" data-en="Read more →">Leer más →</a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- PAGINATION -->
+          <nav class="pagination" aria-label="Blog pagination">
+            <button class="page-btn active" aria-current="page" aria-label="Page 1">1</button>
+            <button class="page-btn" aria-label="Page 2">2</button>
+            <button class="page-btn" aria-label="Page 3">3</button>
+            <button class="page-btn" aria-label="Next page">→</button>
+          </nav>
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside aria-label="Blog sidebar">
+          <div class="sidebar-widget">
+            <h3 data-es="Categorías" data-en="Categories">Categorías</h3>
+            <div class="category-list" role="list">
+              <button class="category-btn active" role="listitem">
+                <span data-es="Todos" data-en="All">Todos</span>
+                <span class="category-count">18</span>
+              </button>
+              <button class="category-btn" role="listitem">
+                <span data-es="Tendencias BI" data-en="BI Trends">Tendencias BI</span>
+                <span class="category-count">6</span>
+              </button>
+              <button class="category-btn" role="listitem">
+                <span data-es="Casos de Uso" data-en="Use Cases">Casos de Uso</span>
+                <span class="category-count">5</span>
+              </button>
+              <button class="category-btn" role="listitem">
+                <span data-es="Guías Prácticas" data-en="Practical Guides">Guías Prácticas</span>
+                <span class="category-count">7</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3 data-es="Más leídos" data-en="Most read">Más leídos</h3>
+            <ol style="display: flex; flex-direction: column; gap: var(--spacing-md); list-style: none; counter-reset: popular;">
+              <li style="display: flex; gap: var(--spacing-sm); align-items: flex-start;">
+                <span style="font-size: 1.2rem; font-weight: 700; color: var(--color-accent-yellow); flex-shrink: 0; line-height: 1.4;">01</span>
+                <a href="#" style="font-size: var(--font-size-sm); color: var(--color-text-dark); line-height: 1.4;"
+                  data-es="Los 5 KPIs que toda empresa debe medir" data-en="The 5 KPIs every company should measure">
+                  Los 5 KPIs que toda empresa debe medir
+                </a>
+              </li>
+              <li style="display: flex; gap: var(--spacing-sm); align-items: flex-start;">
+                <span style="font-size: 1.2rem; font-weight: 700; color: var(--color-text-light); flex-shrink: 0; line-height: 1.4;">02</span>
+                <a href="#" style="font-size: var(--font-size-sm); color: var(--color-text-dark); line-height: 1.4;"
+                  data-es="Power BI vs Tableau en 2024" data-en="Power BI vs Tableau in 2024">
+                  Power BI vs Tableau en 2024
+                </a>
+              </li>
+              <li style="display: flex; gap: var(--spacing-sm); align-items: flex-start;">
+                <span style="font-size: 1.2rem; font-weight: 700; color: var(--color-text-light); flex-shrink: 0; line-height: 1.4;">03</span>
+                <a href="#" style="font-size: var(--font-size-sm); color: var(--color-text-dark); line-height: 1.4;"
+                  data-es="Del Excel al BI: transformación real" data-en="From Excel to BI: real transformation">
+                  Del Excel al BI: transformación real
+                </a>
+              </li>
+            </ol>
+          </div>
+
+          <div class="sidebar-widget" style="background: var(--color-text-dark); border-color: var(--color-text-dark);">
+            <h3 style="color: white;" data-es="Newsletter semanal" data-en="Weekly newsletter">Newsletter semanal</h3>
+            <p style="color: rgba(250,251,252,0.7); font-size: var(--font-size-sm); margin-bottom: var(--spacing-md);"
+              data-es="Insights de BI cada semana directamente en tu correo."
+              data-en="Weekly BI insights directly to your inbox.">
+              Insights de BI cada semana directamente en tu correo.
+            </p>
+            <form name="newsletter-sidebar" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+              <input type="hidden" name="form-name" value="newsletter-sidebar">
+              <input type="text" name="bot-field" style="display:none" tabindex="-1" aria-hidden="true">
+              <input type="email" name="email" required style="margin-bottom: var(--spacing-sm); background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;"
+                data-es="Tu correo" data-en="Your email" placeholder="Tu correo">
+              <button type="submit" class="btn btn-accent" style="width: 100%;"
+                data-es="Suscribirme" data-en="Subscribe">Suscribirme</button>
+            </form>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="assets/icons/logo.svg" alt="BIE" width="120" height="40" loading="lazy"></a>
+          <p data-es="Transformamos datos en decisiones estratégicas." data-en="We transform data into strategic decisions.">Transformamos datos en decisiones estratégicas.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Services"><h3 data-es="Servicios" data-en="Services">Servicios</h3><ul role="list"><li><a href="servicios.html" data-es="Ver servicios" data-en="View services">Ver servicios</a></li><li><a href="como-funciona.html" data-es="Metodología" data-en="Methodology">Metodología</a></li></ul></nav>
+        <nav class="footer-nav" aria-label="Company"><h3 data-es="Empresa" data-en="Company">Empresa</h3><ul role="list"><li><a href="nosotros.html" data-es="Nosotros" data-en="About Us">Nosotros</a></li><li><a href="blog.html" data-es="Blog" data-en="Blog">Blog</a></li></ul></nav>
+        <div class="footer-contact"><h3 data-es="Contacto" data-en="Contact">Contacto</h3><ul role="list"><li><a href="https://wa.me/593998825303" target="_blank" rel="noopener noreferrer">+593 99 882 5303</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p data-es="© 2024 BIE Business Intelligence Enhancer." data-en="© 2024 BIE Business Intelligence Enhancer.">© 2024 BIE Business Intelligence Enhancer.</p>
+        <div class="footer-legal"><a href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a><a href="#" data-es="Términos" data-en="Terms">Términos</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/593998825303" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 18.88a7.945 7.945 0 01-3.793-.965l-4.205 1.104 1.126-4.111a7.955 7.955 0 01-1.063-3.969C4.094 7.067 7.748 3.413 12.029 3.413c4.281 0 7.935 3.654 7.935 7.935-.001 4.282-3.654 7.532-7.935 7.532z"/></svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</body>
+</html>
